@@ -5,7 +5,7 @@ extends Node
 @onready var _color_rect: ColorRect = %ColorRect as ColorRect
 @onready var _center_container: CenterContainer = %CenterContainer as CenterContainer
 
-var _has_shown := false
+static var _has_shown := false
 
 
 func _ready() -> void:

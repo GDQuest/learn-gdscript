@@ -75,14 +75,15 @@ func _ready() -> void:
 	TranslationManager.translation_changed.connect(_on_translation_changed)
 
 	await get_tree().process_frame
+	
+	if OS.has_feature("web_android") or OS.has_feature("web_ios"):
+		_mobile_support_warning_popup.show()
 
 	if NavigationManager.current_url != "":
 		_on_course_requested()
 		return
 	_loading_screen.hide()
 	_welcome_screen.appear()
-	if OS.has_feature("web_android") or OS.has_feature("web_ios"):
-		_mobile_support_warning_popup.show()
 
 
 func _unhandled_input(event: InputEvent) -> void:

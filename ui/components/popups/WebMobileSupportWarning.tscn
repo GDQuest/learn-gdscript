@@ -6,7 +6,6 @@
 [ext_resource type="StyleBox" uid="uid://dri0ogo4uvlny" path="res://ui/theme/styles/button_outline_large_normal.tres" id="4_5b4dl"]
 [ext_resource type="StyleBox" uid="uid://bwri3a05jsp3r" path="res://ui/theme/styles/button_outline_large_accent.tres" id="7_mfayb"]
 [ext_resource type="StyleBox" uid="uid://duqd5tuca3dhs" path="res://ui/theme/styles/focus_accent.tres" id="8_5pngi"]
-[ext_resource type="PackedScene" uid="uid://bpbl1a6i4j3ir" path="res://ui/components/popups/TranslationInfoPopup.tscn" id="9_fnktn"]
 
 [sub_resource type="Shortcut" id="6"]
 
@@ -31,7 +30,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1052317713]
-custom_minimum_size = Vector2(720, 540)
+custom_minimum_size = Vector2(720, 400)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_xjxsl")
 
@@ -95,7 +94,3 @@ theme_override_styles/hover = ExtResource("7_mfayb")
 theme_override_styles/focus = ExtResource("8_5pngi")
 shortcut = SubResource("6")
 text = "I understand"
-
-[node name="TranslationInfoPopup" parent="." unique_id=1351951771 instance=ExtResource("9_fnktn")]
-unique_name_in_owner = true
-visible = false
