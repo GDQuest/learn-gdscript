@@ -7,6 +7,7 @@ This document lists changes between releases.
 ### Improvements and changes
 
 - L4.P3: Corrected two hints
+- Fix the revealer arrow snapping when a section is collapsed.
 
 
 ## Learn GDScript From Zero 2.5.1 (2026-11-24)
