@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bhquojpfmi5wk" path="res://ui/components/popups/ReportFormPopup.tscn" id="5"]
 [ext_resource type="PackedScene" uid="uid://c14mkc57mlabb" path="res://ui/components/popups/SettingsPopup.tscn" id="6"]
 [ext_resource type="PackedScene" uid="uid://3ipvtxlibf6q" path="res://ui/components/BetaIndicator.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://cwa7rfbagb0fl" path="res://ui/components/popups/WebMobileSupportWarning.tscn" id="7_nphkm"]
 
 [node name="UICore" type="Control" unique_id=1773901745]
 process_mode = 3
@@ -77,4 +78,7 @@ unique_name_in_owner = true
 layout_mode = 0
 
 [node name="SettingsPopup" parent="." unique_id=1766831282 instance=ExtResource("6")]
+unique_name_in_owner = true
+
+[node name="MobileSupportWarningPopup" parent="." unique_id=1461649153 instance=ExtResource("7_nphkm")]
 unique_name_in_owner = true
