@@ -33,7 +33,7 @@ func test_addition_is_used_to_increase_level() -> String:
 func test_multiplication_is_used_to_increase_max_health() -> String:
 	var level_up_function := _analyzer.get_function_named("level_up")
 	
-	if not GDExpr.any_of(
+	if GDExpr.any_of(
 		GDExpr.suite(
 			# max_health *= 1.1
 			GDExpr.assignment(GDExpr.identifier("max_health"), GDExpr.literal(1.1), GDAssignmentNode.Operation.OP_MULTIPLICATION),
@@ -43,8 +43,31 @@ func test_multiplication_is_used_to_increase_max_health() -> String:
 			GDExpr.assignment(GDExpr.identifier("max_health"), GDExpr.multiply(GDExpr.identifier("max_health"), GDExpr.literal(1.1)))
 		)
 	).matches(level_up_function):
-		return tr("It looks like max_health isn't increasing exponentially. Did you multiply it by a value greater than 1?")
-	return ""
+		return ""
+	if _adds_health_increment(level_up_function):
+		return ""
+	return tr("It looks like max_health isn't increasing exponentially. Did you multiply it by a value greater than 1?")
+
+
+## The same 10% increase can use a local value before adding it back.
+func _adds_health_increment(level_up_function: GDFunctionNode) -> bool:
+	var health := GDExpr.identifier("max_health")
+	var multiplication := GDExpr.multiply(health, GDExpr.literal(0.1))
+	var increment_names: Array[String] = []
+
+	for statement: GDNode in level_up_function.get_body().get_statements():
+		var declaration := statement as GDVariableNode
+		if declaration:
+			var initializer := declaration.get_initializer()
+			if initializer and multiplication.matches(initializer):
+				increment_names.append(declaration.get_identifier().name)
+			continue
+
+		for increment_name: String in increment_names:
+			var increment := GDExpr.identifier(increment_name)
+			if GDExpr.assignment(health, increment, GDAssignmentNode.Operation.OP_ADDITION).matches(statement):
+				return true
+	return false
 
 
 func test_level_is_the_correct_value() -> String:

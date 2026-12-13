@@ -5,6 +5,15 @@ extends Node
 
 const COURSE_ID := "learn-gdscript"
 const TEST_PROFILE_NAME := "IntegrationTest"
+const HEALTH_GROWTH_WITH_INTERMEDIATE := """
+var level = 1
+var max_health = 100
+
+func level_up():
+	level += 1
+	var additional: float = max_health * 0.1
+	max_health += additional
+"""
 const UILessonScene := preload("res://ui/UILesson.tscn")
 const UIPracticeScene := preload("res://ui/UIPractice.tscn")
 
@@ -178,6 +187,10 @@ func _run_integration_test() -> void:
 			)
 			var practice_result := await _test_practice(practice, lesson)
 			var practice_id := BBCodeUtils.get_practice_id(practice)
+			if practice_result.passed and practice_id == "increasing-maximum-health-exponentially":
+				practice_result = await _test_practice(
+					practice, lesson, HEALTH_GROWTH_WITH_INTERMEDIATE.strip_edges(),
+				)
 			_record_result(
 				"practice",
 				"L%d.P%d" % [lesson_number, practice_number],
@@ -221,7 +234,11 @@ func _test_lesson(lesson: BBCodeParser.ParseNode) -> Dictionary:
 	return result
 
 
-func _test_practice(practice: BBCodeParser.ParseNode, lesson: BBCodeParser.ParseNode) -> Dictionary:
+func _test_practice(
+	practice: BBCodeParser.ParseNode,
+	lesson: BBCodeParser.ParseNode,
+	alternate_answer := "",
+) -> Dictionary:
 	var ui_practice: UIPractice = UIPracticeScene.instantiate()
 	add_child(ui_practice)
 	ui_practice.turn_on_test_mode()
@@ -241,6 +258,8 @@ func _test_practice(practice: BBCodeParser.ParseNode, lesson: BBCodeParser.Parse
 			state.completed = true,
 	)
 	ui_practice._on_use_solution_pressed()
+	if alternate_answer != "":
+		ui_practice._code_editor.set_text(alternate_answer)
 	ui_practice._validate_and_run_student_code()
 	var wait_result := await _wait_for_state(state, "completed", practice_execution_timeout)
 	var result := {
@@ -249,7 +268,10 @@ func _test_practice(practice: BBCodeParser.ParseNode, lesson: BBCodeParser.Parse
 		"message": wait_result,
 	}
 	if wait_result == "":
-		result.message = "practice completed" if result.passed else "reference solution failed validation"
+		if result.passed:
+			result.message = "practice completed"
+		else:
+			result.message = "reference solution failed validation" if alternate_answer == "" else "alternate answer failed validation"
 	if not result.passed and ui_practice.last_test_result:
 		var diagnostics := []
 		for check_name: String in ui_practice.last_test_result.errors:
