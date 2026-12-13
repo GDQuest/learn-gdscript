@@ -22,6 +22,7 @@ var _user_profile := UserProfiles.get_profile()
 @onready var _welcome_screen: WelcomeScreen = %WelcomeScreen
 @onready var _course_screen: Control = %CourseScreen
 @onready var _settings_popup: SettingsPopup = %SettingsPopup
+@onready var _mobile_support_warning_popup: WebMobileSupportWarningPopup = %MobileSupportWarningPopup
 @onready var _report_form_popup: ReportFormPopup = %ReportFormPopup
 @onready var _beta_indicator: UIBetaIndicator = %BetaIndicator
 
@@ -38,6 +39,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	_settings_popup.hide()
+	_mobile_support_warning_popup.hide()
 	_report_form_popup.hide()
 	if _show_beta_indicator:
 		_beta_indicator.set_is_folded(_user_profile.is_beta_indicator_folded, false)
@@ -73,6 +75,9 @@ func _ready() -> void:
 	TranslationManager.translation_changed.connect(_on_translation_changed)
 
 	await get_tree().process_frame
+	
+	if OS.has_feature("web_android") or OS.has_feature("web_ios"):
+		_mobile_support_warning_popup.show()
 
 	if NavigationManager.current_url != "":
 		_on_course_requested()
