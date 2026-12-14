@@ -33,6 +33,8 @@ func test_addition_is_used_to_increase_level() -> String:
 func test_multiplication_is_used_to_increase_max_health() -> String:
 	var level_up_function := _analyzer.get_function_named("level_up")
 	
+	var captures := {}
+	
 	if not GDExpr.any_of(
 		GDExpr.suite(
 			# max_health *= 1.1
@@ -41,6 +43,14 @@ func test_multiplication_is_used_to_increase_max_health() -> String:
 		GDExpr.suite(
 			# max_health = max_health * 1.1
 			GDExpr.assignment(GDExpr.identifier("max_health"), GDExpr.multiply(GDExpr.identifier("max_health"), GDExpr.literal(1.1)))
+		),
+		GDExpr.suite(
+			# var adder = max_health * 0.1; max_health += adder/max_health + adder
+			GDExpr.variable(GDExpr.any_identifier().capture("additional", captures), GDExpr.multiply(GDExpr.identifier("max_health"), GDExpr.literal(0.1))),
+			GDExpr.any_of(
+				GDExpr.assignment(GDExpr.identifier("max_health"), GDExpr.captured_identifier("additional", captures), GDAssignmentNode.OP_ADDITION),
+				GDExpr.assignment(GDExpr.identifier("max_health"), GDExpr.bin_op(GDExpr.identifier("max_health"), GDExpr.captured_identifier("additional", captures), GDBinaryOpNode.OP_ADDITION, false))
+			)
 		)
 	).matches(level_up_function):
 		return tr("It looks like max_health isn't increasing exponentially. Did you multiply it by a value greater than 1?")
