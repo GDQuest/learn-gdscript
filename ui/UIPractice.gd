@@ -22,6 +22,8 @@ const BENIGN_CACHE_ERROR := 'Error while getting cache for script "".'
 static var REGEX_DIVSION_BY_ZERO := RegEx.create_from_string((r"[/%] *0"))
 static var REGEX_CLASS_NAME := RegEx.create_from_string(r"\s*class_name\s")
 static var REGEX_TOP_ANNOTATION := RegEx.create_from_string(r"\s*@")
+static var REGEX_NON_INLINE_FOR := RegEx.create_from_string(r"for\s+[^:\s]*(?::\s[^\s]+)?\s+in\s+[^:]+\s*(?<loop_end>:\s*)(?<newline>\n)?")
+static var REGEX_NON_INLINE_WHILE := RegEx.create_from_string(r"while\s+[^:]+(?<loop_end>:\s*)(?<newline>\n)?")
 
 @export var lesson_test_practice: String
 @export_range(0, 1, 1, "or_greater") var test_practice: int
@@ -579,15 +581,46 @@ static func _add_counters_to_loops(script_text: String, lines_loop_start: Array[
 		var indent := line.length() - line.lstrip("\t").length()
 		var tabs := "\t".repeat(indent)
 		var guard_counter_varname := "__gdquest_loop_guard_" + str(current_loop_index)
+		
 		current_loop_index += 1
 		modified_code.append(tabs + "var " + guard_counter_varname + " := 0")
-		modified_code.append(line)
+		
+		var loop_end_char := _get_inline_loop_char_index(line)
+		if loop_end_char > -1:
+			var loop_condition := line.substr(0, loop_end_char)
+			var loop_statement := line.substr(loop_end_char)
+			
+			modified_code.append(loop_condition)
+			modified_code.append(tabs + "\t" + loop_statement)
+		else:
+			modified_code.append(line)
+		
 		modified_code.append(tabs + "\t" + guard_counter_varname + " += 1")
 		modified_code.append(
 			tabs + "\tif " + guard_counter_varname + " >= %s:" % MAX_LOOP_ITERATIONS,
 		)
 		modified_code.append(tabs + "\t\tbreak")
 	return "\n".join(modified_code)
+
+
+static func _loop_is_for(line: String) -> bool:
+	return line.strip_edges(true, false).begins_with("for ")
+
+
+static func _loop_is_while(line: String) -> bool:
+	return line.strip_edges(true, false).begins_with("while ")
+
+
+static func _get_inline_loop_char_index(line: String) -> int:
+	if _loop_is_for(line):
+		var result := REGEX_NON_INLINE_FOR.search(line)
+		if not result.names.has("newline"):
+			return result.get_end("loop_end")
+	elif _loop_is_while(line):
+		var result := REGEX_NON_INLINE_WHILE.search(line)
+		if not result.names.has("newline"):
+			return result.get_end("loop_end")
+	return -1
 
 
 func _test_student_code() -> void:
