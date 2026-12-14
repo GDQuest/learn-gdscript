@@ -52,6 +52,12 @@ static func identifier(name: String, as_regex := false) -> GDIdentifierExpr:
 	return new_expr
 
 
+## Creates an expression that will match creating a GDVariableNode to an identifier by name
+static func variable(var_identifier: GDIdentifierExpr, var_assignment: GDExpr = null) -> GDVariableExpr:
+	var new_expr := GDVariableExpr.new(var_identifier, var_assignment)
+	return new_expr
+
+
 ## Creates an expresion that will match any GDIdentifierNode
 static func any_identifier() -> GDIdentifierExpr:
 	return GDIdentifierExpr.new(".*", true)
