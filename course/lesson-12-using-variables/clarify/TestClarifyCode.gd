@@ -22,8 +22,6 @@ func _define(checks: Array[Check]) -> void:
 
 
 func _prevalidate(invalid_errors: Array[String]) -> bool:
-	print(_slice.current_text)
-	var result := REGEX_VALID_PROCESS.search(_slice.current_text)
 	if REGEX_VALID_PROCESS.search(_slice.current_text) == null:
 		invalid_errors.append(tr("func _process requires one parameter: delta. Did you remove it?"))
 		return false
