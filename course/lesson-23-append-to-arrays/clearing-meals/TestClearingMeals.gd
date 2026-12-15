@@ -10,10 +10,19 @@ func _prepare() -> void:
 
 
 func _define(checks: Array[Check]) -> void:
+	checks.append(Check.new(tr("Processed One Order Per Call"), tr(""), test_processed_one_order_per_call))
 	checks.append(Check.new(tr("Used Pop Front"), tr(""), test_used_pop_front))
 	checks.append(Check.new(tr("Used Append"), tr(""), test_used_append))
 	checks.append(Check.new(tr("Completed Orders Contain All Elements"), tr(""), test_completed_orders_contain_all_elements))
 	checks.append(Check.new(tr("Starting Data Unchanged"), tr(""), test_starting_data_unchanged))
+
+
+func test_processed_one_order_per_call() -> String:
+	var run_function := _analyzer.get_function_named("complete_current_order")
+	
+	if GDExpr.suite(GDExpr.any_of(GDExpr.for_loop(), GDExpr.while_loop())).matches(run_function):
+		return tr("You should only complete one order per call to 'complete_current_order'. Avoid using loops.")
+	return ""
 
 
 func test_used_pop_front() -> String:

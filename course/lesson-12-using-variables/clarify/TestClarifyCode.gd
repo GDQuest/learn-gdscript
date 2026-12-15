@@ -1,5 +1,7 @@
 extends PracticeTester
 
+
+static var REGEX_VALID_PROCESS := RegEx.create_from_string(r"^func\s+_process\([^:\)]+(?:\s*:\s*[^\)]+)?\)\s*(?:->\s*[^:]+)?:")
 var robot: Node2D
 var has_angular_speed_prop := false
 
@@ -17,6 +19,14 @@ func _define(checks: Array[Check]) -> void:
 	checks.append(Check.new(tr("Angular Speed Variable Is Script Wide"), tr(""), test_angular_speed_variable_is_script_wide))
 	checks.append(Check.new(tr("Angular Speed Has Value Of 4"), tr(""), test_angular_speed_has_value_of_4))
 	checks.append(Check.new(tr("Angular Speed Is Used In Process Function"), tr(""), test_angular_speed_is_used_in_process_function))
+
+
+func _prevalidate(invalid_errors: Array[String]) -> bool:
+	if REGEX_VALID_PROCESS.search(_slice.current_text) == null:
+		invalid_errors.append(tr("func _process requires one parameter: delta. Did you remove it?"))
+		return false
+	
+	return true
 
 
 func test_angular_speed_variable_is_script_wide() -> String:
@@ -51,4 +61,3 @@ func test_angular_speed_is_used_in_process_function() -> String:
 		return tr("The rotate() call must multiply angular_speed by delta (e.g. rotate(angular_speed * delta)).")
 	
 	return ""
-

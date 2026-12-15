@@ -1,5 +1,8 @@
 extends PracticeTester
 
+
+static var REGEX_VALID_PROCESS := RegEx.create_from_string(r"^func\s+_process\([^:\)]+(?:\s*:\s*[^\)]+)?\)\s*(?:->\s*[^:]+)?:")
+
 var _robot: Node2D
 var _lines: PackedStringArray
 
@@ -14,6 +17,14 @@ func _prepare() -> void:
 		if line != "" and index > 0:
 			_lines.push_back(line)
 		index += 1
+
+
+func _prevalidate(invalid_errors: Array[String]) -> bool:
+	if REGEX_VALID_PROCESS.search(_slice.current_text) == null:
+		invalid_errors.append(tr("func _process requires one parameter: delta. Did you remove it?"))
+		return false
+	
+	return true
 
 
 func _define(checks: Array[Check]) -> void:
@@ -105,4 +116,3 @@ func test_movement_speed_is_correct() -> String:
 	).matches(process):
 			return tr("The movement speed is not right. The robot should move 100 pixels per second. Make sure the call looks like this: move_local_x(100 * %s)." % [captures.delta])
 	return ""
-

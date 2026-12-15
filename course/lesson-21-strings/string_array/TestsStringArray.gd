@@ -83,4 +83,3 @@ func test_robot_combo_is_correct() -> String:
 			return ""
 	
 	return tr("The combo isn't correct. Did you use the right actions in the right order?")
-

@@ -1,6 +1,9 @@
 extends PracticeTester
 
 
+static var REGEX_VALID_PROCESS := RegEx.create_from_string(r"^func\s+_process\([^:\)]+(?:\s*:\s*[^\)]+)?\)\s*(?:->\s*[^:]+)?:")
+
+
 func _define(checks: Array[Check]) -> void:
 	checks.append(
 		Check.new(
@@ -16,6 +19,14 @@ func _define(checks: Array[Check]) -> void:
 			test_rotation_speed_is_2_radians_per_second,
 		)
 	)
+
+
+func _prevalidate(invalid_errors: Array[String]) -> bool:
+	if REGEX_VALID_PROCESS.search(_slice.current_text) == null:
+		invalid_errors.append(tr("func _process requires one parameter: delta. Did you remove it?"))
+		return false
+	
+	return true
 
 
 func test_rotating_character_is_time_dependent() -> String:

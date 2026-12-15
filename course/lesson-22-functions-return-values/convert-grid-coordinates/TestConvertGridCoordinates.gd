@@ -30,4 +30,3 @@ func test_function_maps_cell_to_world_coordinates() -> String:
 			return tr("When converting cell %s to world coordinates, we got %s, but we expected %s.") % [cell, student_result, expected]
 
 	return ""
-

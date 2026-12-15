@@ -1,5 +1,7 @@
 extends PracticeTester
 
+static var REGEX_VALID_PROCESS := RegEx.create_from_string(r"^func\s+_process\([^:\)]+(?:\s*:\s*[^\)]+)?\)\s*(?:->\s*[^:]+)?:")
+
 var robot: Node2D
 var lines: PackedStringArray
 
@@ -10,6 +12,14 @@ func _prepare() -> void:
 		line = line.strip_edges().replace(" ", "")
 		if not line.is_empty():
 			lines.push_back(line)
+
+
+func _prevalidate(invalid_errors: Array[String]) -> bool:
+	if REGEX_VALID_PROCESS.search(_slice.current_text) == null:
+		invalid_errors.append(tr("func _process requires one parameter: delta. Did you remove it?"))
+		return false
+	
+	return true
 
 
 func _define(checks: Array[Check]) -> void:
@@ -27,4 +37,3 @@ func test_character_is_moving_in_a_circle_clockwise() -> String:
 	elif is_equal_approx(robot.position.x, 300.0):
 		return tr("The character didn't move as expected.")
 	return ""
-

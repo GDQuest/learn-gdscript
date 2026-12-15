@@ -131,6 +131,10 @@ static func for_loop(loop_variable: GDIdentifierExpr = null, list: GDExpr = null
 	return GDForExpr.new(loop_variable, list, body)
 
 
+static func while_loop(loop_condition: GDExpr = null, body: GDSuiteExpr = null) -> GDWhileExpr:
+	return GDWhileExpr.new(loop_condition, body)
+
+
 ## Creates an expression that will match against an identifier that was previously captured
 ## See GDIdentifierExpr.capture()
 static func captured_identifier(name: StringName, captures: Dictionary) -> GDCaptureExpr:

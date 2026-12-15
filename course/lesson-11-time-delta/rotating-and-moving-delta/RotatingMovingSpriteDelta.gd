@@ -16,7 +16,6 @@ func _process(delta):
 
 func _run() -> void:
 	reset()
-	_process(0.0)
 	set_process(true)
 
 
