@@ -1,19 +1,16 @@
 class_name WebMobileSupportWarningPopup
 extends Node
 
-@onready var _close_button: Button = %CloseButton as Button
-@onready var _color_rect: ColorRect = %ColorRect as ColorRect
-@onready var _center_container: CenterContainer = %CenterContainer as CenterContainer
+@onready var _close_button: Button = %CloseButton
+@onready var _color_rect: ColorRect = %ColorRect
+@onready var _center_container: CenterContainer = %CenterContainer
 
-static var _has_shown := false
+# We only want to show this pop-up once per session.
+static var _has_already_been_shown := false
 
 
 func _ready() -> void:
-	_close_button.pressed.connect(_on_close_pressed)
-
-
-func _on_close_pressed() -> void:
-	hide()
+	_close_button.pressed.connect(hide)
 
 
 func hide() -> void:
@@ -22,8 +19,9 @@ func hide() -> void:
 
 
 func show() -> void:
-	if _has_shown:
+	if _has_already_been_shown:
 		return
-	_has_shown = true
+
+	_has_already_been_shown = true
 	_color_rect.show()
 	_center_container.show()
