@@ -1,7 +1,7 @@
 extends PracticeTester
 
 
-static var REGEX_VALID_PROCESS := RegEx.create_from_string(r"^func\s+_process\([^:\)]+(?:\s*:\s*[^\)]+)?\)\s*(?:->\s*[^:]+)?:")
+static var REGEX_VALID_PROCESS := RegEx.create_from_string(r"func\s+_process\([^:\)]+(?:\s*:\s*[^\)]+)?\)\s*(?:->\s*[^:]+)?:")
 
 
 func _define(checks: Array[Check]) -> void:
