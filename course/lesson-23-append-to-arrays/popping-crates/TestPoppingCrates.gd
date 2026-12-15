@@ -17,15 +17,19 @@ func test_used_pop_back() -> String:
 	var run_function := _analyzer.get_function_named("run")
 	var uses_pop_back := false
 	if run_function:
-		for statement in run_function.get_body().get_statements():
-			if statement.get_type() != GDNode.WHILE:
-				continue
-			for loop_statement in (statement as GDWhileNode).get_loop().get_statements():
-				if (
-					loop_statement.get_type() == GDNode.CALL
-					and (loop_statement as GDCallNode).get_function_name() == "pop_back"
-				):
-					uses_pop_back = true
+		if GDExpr.suite(
+			GDExpr.while_loop(
+				null,
+				GDExpr.suite(
+					GDExpr.any_of(
+						GDExpr.function_call("pop_back"),
+						GDExpr.assignment(GDExpr.any_identifier(), GDExpr.function_call("pop_back")),
+						GDExpr.variable(GDExpr.any_identifier(), GDExpr.function_call("pop_back"))
+					)
+				)
+			)
+		).matches(run_function):
+			uses_pop_back = true
 	if not uses_pop_back:
 		return tr("We found no call to the pop_back() function. Did you forget to call it?")
 	return ""
