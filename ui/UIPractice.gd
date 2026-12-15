@@ -34,6 +34,8 @@ var _lesson_number := 0
 var _practice_index := 0
 var _is_last_practice := false
 
+var _runtime_logger := RuntimeLogger.new()
+
 var _script_slice: ScriptSlice:
 	set = _set_script_slice
 var _tester: PracticeTester
@@ -480,6 +482,8 @@ func _validate_and_run_student_code() -> void:
 		return
 
 	_code_editor_is_dirty = false
+	
+	OS.add_logger(_runtime_logger)
 
 	# Start the auto-timer used to perform tests in case the scene doesn't emit the required signal.
 	_run_tests_requested = true
@@ -624,6 +628,13 @@ static func _get_inline_loop_char_index(line: String) -> int:
 
 
 func _test_student_code() -> void:
+	OS.remove_logger(_runtime_logger)
+	
+	if _runtime_logger.flush_errors():
+		_run_tests_requested = false
+		_cleanup_post_test()
+		return
+	
 	if not _run_tests_requested:
 		return
 	_run_tests_requested = false
