@@ -75,8 +75,15 @@ func _ready() -> void:
 	TranslationManager.translation_changed.connect(_on_translation_changed)
 
 	await get_tree().process_frame
-	
-	if OS.has_feature("web_android") or OS.has_feature("web_ios"):
+
+	if (
+		OS.has_feature("web_android")
+		or OS.has_feature("web_ios")
+		# This is for ipadOS, see
+		# https://docs.godotengine.org/en/stable/tutorials/export/feature_tags.html
+		# for reference
+		or (OS.has_feature("web_macos") and DisplayServer.is_touchscreen_available())
+	):
 		_mobile_support_warning_popup.show()
 
 	if NavigationManager.current_url != "":
