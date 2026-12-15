@@ -7,7 +7,12 @@ This document lists changes between releases.
 ### Improvements and changes
 
 - L4.P3: Corrected two hints
+- Moved detection and warning for mobile devices into the application. This will more reliably detect your mobile devices and warn about the need of a physical keyboard in the current version of the app.
 
+### Bug fixes
+
+- Fix inline loops triggering parsing errors (#1472)
+- L14.P1 (and other practices): Add support for detecting temporary variables to reach the desired result (#1462)
 
 ## Learn GDScript From Zero 2.5.1 (2026-11-24)
 
