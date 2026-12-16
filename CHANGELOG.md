@@ -13,6 +13,9 @@ This document lists changes between releases.
 
 - Fix inline loops triggering parsing errors (#1472)
 - L14.P1 (and other practices): Add support for detecting temporary variables to reach the desired result (#1462)
+- L10.P2, L17.P1, and many others: The app now catches and reports errors that happen at runtime. Before, some bits of code would cause errors and immediately stop execution, yet pass the practice. (#1443, #1474)
+- L10.P2 and similar practices: the app now verifies that the `_process()` function is declared correctly (#1460)
+- L22.P2: Fixed `pop_back()` not being supported (#1455)
 
 ## Learn GDScript From Zero 2.5.1 (2026-11-24)
 
