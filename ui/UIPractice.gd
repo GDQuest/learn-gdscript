@@ -483,7 +483,7 @@ func _validate_and_run_student_code() -> void:
 
 	_code_editor_is_dirty = false
 	
-	OS.add_logger(_runtime_logger)
+	_runtime_logger.bind()
 
 	# Start the auto-timer used to perform tests in case the scene doesn't emit the required signal.
 	_run_tests_requested = true
@@ -628,8 +628,6 @@ static func _get_inline_loop_char_index(line: String) -> int:
 
 
 func _test_student_code() -> void:
-	OS.remove_logger(_runtime_logger)
-	
 	if _runtime_logger.flush_errors():
 		_run_tests_requested = false
 		_cleanup_post_test()
@@ -665,6 +663,8 @@ func _test_student_code() -> void:
 
 
 func _cleanup_post_test() -> void:
+	_runtime_logger.release()
+	
 	_code_editor.unlock_editor()
 	if _practice_completed:
 		_code_editor.set_continue_allowed(true)

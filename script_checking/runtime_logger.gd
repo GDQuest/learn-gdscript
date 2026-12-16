@@ -6,6 +6,19 @@ extends Logger
 
 
 var errors: Array[Array] = []
+var _bound := false
+
+
+func bind() -> void:
+	if not _bound:
+		OS.add_logger(self)
+		_bound = true
+
+
+func release() -> void:
+	if _bound:
+		OS.remove_logger(self)
+		_bound = false
 
 
 func _log_error(_function: String, file: String, line: int, code: String, _rationale: String, _editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
