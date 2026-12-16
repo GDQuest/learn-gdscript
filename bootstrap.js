@@ -292,28 +292,6 @@ window.GDQUEST = ((/** @type {GDQuestLib} */ GDQUEST) => {
     GDQUEST.displayFailureNotice = displayFailureNotice;
   }
 
-  mobileHandling: {
-    const KEY = "force-mobile";
-
-    const forceAppOnMobile = () => {
-      document.body.classList.add(KEY);
-      localStorage.setItem(KEY, "true");
-    };
-
-    const mobileWarningButton = document.getElementById(
-      "mobile-warning-dismiss-button"
-    );
-
-    mobileWarningButton &&
-      mobileWarningButton.addEventListener("click", forceAppOnMobile);
-
-    const currentValue = JSON.parse(localStorage.getItem(KEY) || "false");
-
-    if (currentValue === true) {
-      forceAppOnMobile();
-    }
-  }
-
   logging: {
     const debug = makeLogger("app");
     const KEY = "log";
