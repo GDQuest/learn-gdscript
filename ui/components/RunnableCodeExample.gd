@@ -474,7 +474,7 @@ func _reset_monitored_variable_highlights():
 					# is off screen
 					continue
 				rect.position += offset
-				rect.size.x = (rect.size.x * variable_name.length()) + 4
+				rect.size.x = (rect.size.x * variable_name.length())
 
 				var monitored_variable: CodeExampleVariableUnderline = CodeExampleVariableUnderlineScene.instantiate()
 				add_child(monitored_variable)
