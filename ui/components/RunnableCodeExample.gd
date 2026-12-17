@@ -210,8 +210,7 @@ func step() -> void:
 			_scene_instance.wrap_inside_frame(_frame_container.get_rect())
 	elif is_coroutine:
 		if _console_arrow_animation:
-			_console_arrow_animation.highlight_rects = []
-			_console_arrow_animation.reset_curve()
+			_clear_animated_arrows()
 		_current_coroutine.step_requested.emit()
 		if not _current_coroutine:
 			_gdscript_text_edit.highlight_current_line = false
@@ -562,6 +561,7 @@ func _on_arrow_animation(chars1: Array, chars2: Array, immediate := false) -> vo
 
 
 func _clear_animated_arrows() -> void:
+	_last_chars = []
 	if _console_arrow_animation:
 		_console_arrow_animation.highlight_rects = []
 		_console_arrow_animation.reset_curve()
